@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDO WESTERN FLAVOURS | Bakery & Cake Shop</title>
+  <meta name="description" content="Aesthetic cake shop website for INDO WESTERN FLAVOURS, Noida. Custom cakes, takeaway, delivery, and handcrafted desserts." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap');
+
+    :root{
+      --bg:#fff8f3;
+      --bg-2:#fff2eb;
+      --surface:rgba(255,255,255,0.72);
+      --surface-strong:#ffffff;
+      --text:#2d1c16;
+      --muted:#755f57;
+      --line:rgba(80,40,28,0.10);
+      --primary:#e96b87;
+      --primary-2:#ffb17a;
+      --accent:#7b4a36;
+      --success:#3f8f67;
+      --shadow:0 20px 60px rgba(120, 72, 44, 0.12);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --radius-sm:12px;
+      --container:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,183,197,0.28), transparent 26%),
+        radial-gradient(circle at 85% 10%, rgba(255,208,159,0.30), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(255,157,157,0.18), transparent 28%),
+        linear-gradient(180deg, #fff9f5 0%, #fff4ed 50%, #fffaf7 100%);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+    .container{width:min(var(--container), calc(100% - 32px)); margin:0 auto}
+    .devanagari{font-family:'Noto Sans Devanagari','Inter',sans-serif}
+    .section{padding:92px 0}
+    .soft-bg{
+      background:linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.35));
+      border:1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:var(--shadow);
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:80;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background:rgba(255,248,243,0.72);
+      border-bottom:1px solid rgba(112,73,53,0.08);
+    }
+
+    .top-note{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      font-size:13px;
+      color:var(--muted);
+      border-bottom:1px solid rgba(112,73,53,0.06);
+      background:linear-gradient(90deg, rgba(255,183,197,0.12), rgba(255,216,179,0.16), rgba(255,183,197,0.12));
+    }
+
+    .dot{
+      width:6px;height:6px;border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      display:inline-block;
+      box-shadow:0 0 0 4px rgba(233,107,135,0.12);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .brand-mark{
+      width:48px;height:48px;border-radius:16px;
+      background:linear-gradient(135deg, #ffb1be 0%, #ffc89e 100%);
+      display:grid;place-items:center;
+      box-shadow:0 12px 30px rgba(233,107,135,0.26);
+      flex-shrink:0;
+    }
+
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+
+    .brand-text strong{
+      font-size:14px;
+      letter-spacing:0.16em;
+      white-space:nowrap;
+    }
+
+    .brand-text span{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      padding:10px 14px;
+      border-radius:999px;
+      transition:.25s ease;
+      font-weight:500;
+      font-size:14px;
+    }
+
+    .nav-links a:hover{
+      color:var(--text);
+      background:rgba(255,255,255,0.7);
+    }
+
+    .nav-cta{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:999px;
+      border:1px solid transparent;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:white;
+      font-weight:700;
+      box-shadow:0 14px 30px rgba(233,107,135,0.28);
+      transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease, background .25s ease;
+      cursor:pointer;
+    }
+
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(233,107,135,0.34)}
+    .btn.secondary{
+      color:var(--text);
+      background:rgba(255,255,255,0.75);
+      border-color:rgba(123,74,54,0.10);
+      box-shadow:0 10px 26px rgba(123,74,54,0.08);
+    }
+    .btn.ghost{
+      color:var(--text);
+      background:transparent;
+      border-color:rgba(123,74,54,0.14);
+      box-shadow:none;
+    }
+    .btn.small{min-height:42px;padding:0 14px;font-size:14px}
+    .btn svg{width:18px;height:18px;flex-shrink:0}
+
+    .hero{
+      padding:58px 0 50px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:44px;
+      align-items:center;
+      position:relative;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.72);
+      border:1px solid rgba(123,74,54,0.08);
+      color:var(--muted);
+      font-size:14px;
+      box-shadow:0 10px 30px rgba(123,74,54,0.06);
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size:clamp(2.6rem, 6vw, 5.2rem);
+      line-height:0.95;
+      letter-spacing:-0.05em;
+      max-width:12ch;
+    }
+
+    .hero h1 .sub{
+      display:block;
+      margin-top:12px;
+      font-size:clamp(1rem, 2vw, 1.35rem);
+      letter-spacing:0;
+      line-height:1.25;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .hero p{
+      max-width:58ch;
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.8;
+      margin:22px 0 0;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:28px 0 0;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(123,74,54,0.10);
+      background:rgba(255,255,255,0.72);
+      font-size:14px;
+      color:var(--text);
+      box-shadow:0 8px 22px rgba(123,74,54,0.05);
+    }
+
+    .chip .star{color:#f59e0b}
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:30px 0 0;
+    }
+
+    .contact-cards{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:14px;
+      margin-top:28px;
+    }
+
+    .info-card{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.75);
+      border:1px solid rgba(123,74,54,0.09);
+      box-shadow:0 14px 30px rgba(123,74,54,0.06);
+      min-height:118px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .info-card .label{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .info-card strong{
+      font-size:15px;
+      line-height:1.5;
+    }
+
+    .info-card .inline-actions{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .icon-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(123,74,54,0.10);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      min-height:38px;
+      padding:0 12px;
+      font-size:13px;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .icon-btn:hover{transform:translateY(-2px); box-shadow:0 10px 20px rgba(123,74,54,0.08)}
+    .icon-btn svg{width:16px;height:16px}
+
+    .hero-visual{
+      position:relative;
+      min-height:640px;
+    }
+
+    .visual-main{
+      position:absolute;
+      inset:56px 0 0 70px;
+      border-radius:32px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(95,53,35,0.18);
+      background:#f4d6ca;
+    }
+
+    .visual-main img{width:100%;height:100%;object-fit:cover}
+
+    .visual-top{
+      position:absolute;
+      top:0; right:20px;
+      width:250px; height:250px;
+      border-radius:28px;
+      overflow:hidden;
+      border:10px solid rgba(255,255,255,0.85);
+      box-shadow:0 24px 60px rgba(95,53,35,0.16);
+      transform:rotate(4deg);
+      background:#f6e1d7;
+    }
+
+    .visual-top img{width:100%;height:100%;object-fit:cover}
+
+    .float-card{
+      position:absolute;
+      padding:18px 20px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.78);
+      border:1px solid rgba(255,255,255,0.8);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:0 18px 50px rgba(95,53,35,0.12);
+    }
+
+    .float-card.rating{left:0; top:120px; width:220px}
+    .float-card.status{right:0; bottom:74px; width:230px}
+    .float-card small{display:block;color:var(--muted);margin-bottom:8px}
+    .float-card strong{font-size:1.35rem}
+    .float-card p{margin:6px 0 0;color:var(--muted);line-height:1.5;font-size:14px}
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      margin-bottom:28px;
+      flex-wrap:wrap;
+    }
+
+    .section-head h2{
+      margin:0;
+      font-size:clamp(1.8rem, 3vw, 3rem);
+      line-height:1.05;
+      letter-spacing:-0.04em;
+    }
+
+    .section-head p{
+      margin:10px 0 0;
+      color:var(--muted);
+      max-width:58ch;
+      line-height:1.7;
+    }
+
+    .highlights{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .highlight{
+      padding:24px;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(123,74,54,0.08);
+      background:rgba(255,255,255,0.68);
+      box-shadow:0 18px 50px rgba(123,74,54,0.06);
+      transition:.25s ease;
+    }
+
+    .highlight:hover{transform:translateY(-4px)}
+    .highlight .icon{
+      width:50px;height:50px;border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(233,107,135,0.16), rgba(255,177,122,0.24));
+      margin-bottom:16px;
+    }
+    .highlight .icon svg{width:24px;height:24px}
+    .highlight h3{margin:0 0 10px;font-size:1.1rem}
+    .highlight p{margin:0;color:var(--muted);line-height:1.75}
+
+    .menu-shell{
+      padding:30px;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.60));
+      border:1px solid rgba(255,255,255,0.85);
+      box-shadow:var(--shadow);
+    }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:24px;
+    }
+
+    .tab-btn{
+      min-height:46px;
+      padding:0 16px;
+      border-radius:999px;
+      border:1px solid rgba(123,74,54,0.10);
+      background:rgba(255,255,255,0.78);
+      color:var(--muted);
+      font-weight:600;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .tab-btn.active{
+      color:white;
+      border-color:transparent;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 14px 28px rgba(233,107,135,0.24);
+    }
+
+    .panel{
+      display:none;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:18px;
+      animation:fade .35s ease;
+    }
+
+    .panel.active{display:grid}
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1;transform:none}
+    }
+
+    .menu-card{
+      padding:22px;
+      border-radius:24px;
+      background:#fff;
+      border:1px solid rgba(123,74,54,0.08);
+      box-shadow:0 14px 30px rgba(123,74,54,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-height:240px;
+    }
+
+    .menu-card .top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:start;
+    }
+
+    .menu-card h3{
+      margin:0;
+      font-size:1.08rem;
+      line-height:1.3;
+    }
+
+    .menu-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .price{
+      white-space:nowrap;
+      font-weight:800;
+      color:var(--accent);
+      font-size:1rem;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:auto;
+    }
+
+    .tag{
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,177,122,0.14);
+      color:#8a5b39;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .reviews-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .review-feature{
+      padding:30px;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.66));
+      border:1px solid rgba(255,255,255,0.8);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:330px;
+    }
+
+    .review-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:14px;
+    }
+
+    .stars{
+      color:#f59e0b;
+      letter-spacing:.18em;
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    .review-quote{
+      font-size:clamp(1.25rem, 2.5vw, 2rem);
+      line-height:1.45;
+      letter-spacing:-0.03em;
+      margin:10px 0 18px;
+      max-width:18ch;
+    }
+
+    .review-meta{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-top:auto;
+    }
+
+    .avatar{
+      width:50px;height:50px;border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(233,107,135,0.18), rgba(255,177,122,0.24));
+      font-weight:800;
+      color:var(--accent);
+      flex-shrink:0;
+    }
+
+    .review-side{
+      display:grid;
+      gap:14px;
+    }
+
+    .mini-review{
+      padding:20px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.72);
+      border:1px solid rgba(123,74,54,0.08);
+      box-shadow:0 14px 28px rgba(123,74,54,0.06);
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .mini-review:hover,.mini-review.active{
+      transform:translateY(-3px);
+      border-color:rgba(233,107,135,0.24);
+      box-shadow:0 18px 30px rgba(233,107,135,0.10);
+    }
+
+    .mini-review p{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .controls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .control-btn{
+      width:42px;height:42px;border-radius:50%;
+      border:1px solid rgba(123,74,54,0.10);
+      background:#fff;
+      display:grid;place-items:center;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .control-btn:hover{transform:translateY(-2px)}
+    .control-btn svg{width:18px;height:18px}
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+
+    .card{
+      padding:30px;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.80), rgba(255,255,255,0.66));
+      border:1px solid rgba(255,255,255,0.84);
+      box-shadow:var(--shadow);
+      height:100%;
+    }
+
+    .card h3{
+      margin:0 0 12px;
+      font-size:1.5rem;
+      letter-spacing:-0.03em;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.8;
+      margin:0 0 16px;
+    }
+
+    .bullet-list{
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .bullet{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:var(--text);
+    }
+
+    .bullet .bullet-dot{
+      width:22px;height:22px;border-radius:50%;
+      display:grid;place-items:center;
+      background:rgba(233,107,135,0.12);
+      color:var(--primary);
+      font-size:12px;
+      flex-shrink:0;
+      margin-top:2px;
+    }
+
+    .visit-stack{
+      display:grid;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .visit-row{
+      padding:16px 18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.78);
+      border:1px solid rgba(123,74,54,0.09);
+    }
+
+    .visit-row small{
+      color:var(--muted);
+      display:block;
+      margin-bottom:8px;
+    }
+
+    .map-card{
+      margin-top:18px;
+      height:220px;
+      border-radius:24px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.30)),
+        radial-gradient(circle at 20% 25%, rgba(255,177,122,0.35), transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(233,107,135,0.28), transparent 25%),
+        repeating-linear-gradient(0deg, rgba(123,74,54,0.06) 0 2px, transparent 2px 36px),
+        repeating-linear-gradient(90deg, rgba(123,74,54,0.06) 0 2px, transparent 2px 40px),
+        #fdf8f2;
+      border:1px solid rgba(123,74,54,0.10);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.45);
+    }
+
+    .pin{
+      position:absolute;
+      top:48%;
+      left:56%;
+      transform:translate(-50%,-50%);
+      width:72px;height:72px;border-radius:50%;
+      background:rgba(255,255,255,0.82);
+      display:grid;place-items:center;
+      box-shadow:0 22px 40px rgba(233,107,135,0.22);
+    }
+
+    .pin::after{
+      content:"";
+      width:28px;height:28px;border-radius:50%;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 0 0 10px rgba(233,107,135,0.12);
+    }
+
+    .order-band{
+      padding:30px;
+      border-radius:32px;
+      background:linear-gradient(135deg, rgba(233,107,135,0.10), rgba(255,177,122,0.16), rgba(255,255,255,0.65));
+      border:1px solid rgba(255,255,255,0.82);
+      box-shadow:var(--shadow);
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      margin-top:22px;
+    }
+
+    .step{
+      padding:22px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.76);
+      border:1px solid rgba(123,74,54,0.08);
+      box-shadow:0 12px 26px rgba(123,74,54,0.05);
+    }
+
+    .step .num{
+      width:38px;height:38px;border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#fff;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    .step h4{margin:0 0 8px;font-size:1.05rem}
+    .step p{margin:0;color:var(--muted);line-height:1.7}
+
+    .footer{
+      padding:30px 0 60px;
+    }
+
+    .footer-shell{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+      padding:24px 28px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.68);
+      border:1px solid rgba(123,74,54,0.08);
+      box-shadow:0 14px 30px rgba(123,74,54,0.06);
+    }
+
+    .footer p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .floating-bar{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:70;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .fab{
+      width:56px;height:56px;border-radius:50%;
+      border:none;
+      display:grid;place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 16px 30px rgba(233,107,135,0.28);
+      transition:.25s ease;
+    }
+
+    .fab.secondary{
+      background:#fff;
+      color:var(--text);
+      border:1px solid rgba(123,74,54,0.10);
+      box-shadow:0 14px 28px rgba(123,74,54,0.10);
+    }
+
+    .fab:hover{transform:translateY(-3px)}
+    .fab svg{width:22px;height:22px}
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      transform:translateX(-50%) translateY(20px);
+      padding:12px 16px;
+      border-radius:999px;
+      background:#2d1c16;
+      color:#fff;
+      font-size:14px;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s ease;
+      z-index:90;
+      box-shadow:0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(18px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 1080px){
+      .hero{grid-template-columns:1fr; gap:28px}
+      .hero-visual{min-height:520px}
+      .visual-main{inset:60px 40px 0 40px}
+      .float-card.rating{left:8px}
+      .float-card.status{right:8px}
+      .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .reviews-grid,.about-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 860px){
+      .nav{flex-wrap:wrap}
+      .nav-links{order:3;width:100%;justify-content:flex-start}
+      .contact-cards,.highlights,.steps{grid-template-columns:1fr}
+      .section{padding:72px 0}
+      .hero{padding-top:40px}
+    }
+
+    @media (max-width: 640px){
+      .container{width:min(var(--container), calc(100% - 22px))}
+      .brand-text strong{font-size:13px}
+      .brand-text span{font-size:11px}
+      .nav-links{display:none}
+      .nav-cta{width:100%}
+      .nav-cta .btn{flex:1}
+      .hero h1{max-width:100%}
+      .hero p{font-size:0.98rem}
+      .hero-visual{min-height:420px}
+      .visual-main{inset:72px 8px 0 20px}
+      .visual-top{width:170px;height:170px;right:8px}
+      .float-card{padding:14px 16px}
+      .float-card.rating{width:180px;top:100px}
+      .float-card.status{width:180px;bottom:18px}
+      .contact-cards{grid-template-columns:1fr}
+      .menu-shell,.card,.review-feature,.order-band{padding:20px}
+      .panel{grid-template-columns:1fr}
+      .footer-shell{padding:20px}
+      .floating-bar{right:12px;bottom:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-note">
+      <span class="dot"></span>
+      <span>Fresh cakes, takeaway & delivery from Jaypee Kosmos Noida</span>
+    </div>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="INDO WESTERN FLAVOURS home">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 10h10l-1.3 7.2A2 2 0 0 1 13.73 19H10.3a2 2 0 0 1-1.97-1.8L7 10Z"/>
+            <path d="M9 10V8a3 3 0 0 1 6 0v2"/>
+            <path d="M12 5.5c.2-1 .8-1.8 1.8-2.5"/>
+            <path d="M12 5.5c-.1-1-.7-1.9-1.7-2.7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>INDO WESTERN FLAVOURS</strong>
+          <span class="devanagari">इंडो वेस्टर्न फ्लेवर्स · Bakery & Cake Shop</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </div>
+
+      <div class="nav-cta">
+        <a class="btn small secondary" href="https://maps.google.com/?q=Jaypee+Greens+Kosmos+Gate+B35+Sector+134+Noida+201304" target="_blank" rel="noopener">Directions</a>
+        <a class="btn small" href="tel:09810888638">Call Now</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="container hero" id="overview">
+      <div class="reveal">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>Small local bakery in Noida with handcrafted celebration cakes</span>
+        </div>
+
+        <h1>
+          Beautiful cakes for every celebration
+          <span class="sub devanagari">इंडो वेस्टर्न फ्लेवर्स</span>
+        </h1>
+
+        <p>
+          From elegant birthday cakes to rich tea-time bakes, INDO WESTERN FLAVOURS brings fresh, modern desserts with a warm local touch. Perfect for gifting, everyday cravings, and special moments.
+        </p>
+
+        <div class="chips">
+          <div class="chip"><span class="star">★</span> 5.0 rating from 130 reviews</div>
+          <div class="chip">₹400–1,400</div>
+          <div class="chip">Takeaway available</div>
+          <div class="chip">Delivery available</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn" href="#menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Explore Menu
+          </a>
+          <a class="btn secondary" href="tel:09810888638">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L7.2 9.8a16 16 0 0 0 7 7l1.7-1.6a2 2 0 0 1 1.8-.6l2.6.4A2 2 0 0 1 22 16.9Z"/></svg>
+            098108 88638
+          </a>
+          <a class="btn ghost" href="https://maps.google.com/?q=Jaypee+Greens+Kosmos+Gate+B35+Sector+134+Noida+201304" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Get Directions
+          </a>
+        </div>
+
+        <div class="contact-cards">
+          <div class="info-card">
+            <div>
+              <div class="label">Visit us</div>
+              <strong>Jaypee Greens Kosmos, Gate B35, KM-19, Sector 134, Noida, Uttar Pradesh 201304</strong>
+            </div>
+            <div class="inline-actions">
+              <button class="icon-btn copy-btn" data-copy="Jaypee Greens Kosmos, Gate B35, KM-19, Sector 134, Noida, Uttar Pradesh 201304">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <div class="label">Located in</div>
+              <strong>Jaypee Kosmos Noida</strong>
+            </div>
+            <div class="inline-actions">
+              <a class="icon-btn" href="https://maps.google.com/?q=Jaypee+Kosmos+Noida" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+                Open map
+              </a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <div class="label">Status</div>
+              <strong>Closed now · Opens 10 am Sun</strong>
+            </div>
+            <div class="inline-actions">
+              <button class="icon-btn copy-btn" data-copy="09810888638">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L7.2 9.8a16 16 0 0 0 7 7l1.7-1.6a2 2 0 0 1 1.8-.6l2.6.4A2 2 0 0 1 22 16.9Z"/></svg>
+                Copy phone
+              </button>
+              <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="visual-main">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80" alt="Beautiful decorated cake">
+        </div>
+        <div class="visual-top">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80" alt="Cake slices and dessert">
+        </div>
+        <div class="float-card rating">
+          <small>Customer love</small>
+          <strong>5.0 ★</strong>
+          <p>Known for fresh taste, elegant designs, and smooth ordering experience.</p>
+        </div>
+        <div class="float-card status">
+          <small>Quick details</small>
+          <strong>Delivery + Takeaway</strong>
+          <p>Serving nearby Noida with handcrafted cakes in the ₹400–1,400 range.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head reveal">
+        <div>
+          <h2>Why locals love it</h2>
+          <p>Elegant presentation, fresh bakes, and easy ordering — designed to feel premium while staying warm, local, and approachable.</p>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b4f3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M7 8c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M4 10h16l-1.2 7.4A2 2 0 0 1 16.8 19H7.2a2 2 0 0 1-2-1.6L4 10Z"/></svg>
+          </div>
+          <h3>Custom celebration cakes</h3>
+          <p>Birthday cakes, designer cakes, photo cakes, and elegant celebration styles crafted for memorable moments.</p>
+        </div>
+
+        <div class="highlight reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b4f3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6"/><path d="M18 2v6"/><path d="M3 10h18"/><rect x="3" y="6" width="18" height="15" rx="2"/></svg>
+          </div>
+          <h3>Made for everyday cravings</h3>
+          <p>Tea cakes, brownies, cupcakes, and quick desserts for gifting, office treats, and spontaneous sweet cravings.</p>
+        </div>
+
+        <div class="highlight reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b4f3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </div>
+          <h3>Smooth pickup & delivery</h3>
+          <p>Convenient takeaway and delivery options from Jaypee Kosmos Noida, making dessert planning quick and stress-free.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="menu">
+      <div class="section-head reveal">
+        <div>
+          <h2>Menu highlights</h2>
+          <p>A curated menu that blends familiar favorites with a stylish bakery experience. Tap through the categories to explore.</p>
+        </div>
+      </div>
+
+      <div class="menu-shell reveal">
+        <div class="tabs" role="tablist" aria-label="Menu categories">
+          <button class="tab-btn active" data-tab="signature" role="tab" aria-selected="true">Signature Cakes</button>
+          <button class="tab-btn" data-tab="celebration" role="tab" aria-selected="false">Celebration Specials</button>
+          <button class="tab-btn" data-tab="quick" role="tab" aria-selected="false">Quick Bites</button>
+        </div>
+
+        <div class="panel active" id="signature">
+          <div class="menu-card">
+            <div class="top"><h3>Chocolate Truffle Cake</h3><div class="price">₹800+</div></div>
+            <p>Rich chocolate sponge layered with silky ganache for classic indulgence.</p>
+            <div class="tag-row"><span class="tag">Best seller</span><span class="tag">Rich chocolate</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Fresh Fruit & Cream</h3><div class="price">₹900+</div></div>
+            <p>Soft vanilla sponge with whipped cream and seasonal fruit for a lighter celebration pick.</p>
+            <div class="tag-row"><span class="tag">Fresh</span><span class="tag">Celebration</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Red Velvet Delight</h3><div class="price">₹950+</div></div>
+            <p>Velvety layers finished with smooth cream cheese-style frosting and elegant styling.</p>
+            <div class="tag-row"><span class="tag">Elegant</span><span class="tag">Premium</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Rasmalai Fusion Cake</h3><div class="price">₹1,100+</div></div>
+            <p>An Indo-western favorite with soft sponge, saffron notes, and creamy rasmalai-inspired flavor.</p>
+            <div class="tag-row"><span class="tag">Fusion</span><span class="tag">House special</span></div>
+          </div>
+        </div>
+
+        <div class="panel" id="celebration">
+          <div class="menu-card">
+            <div class="top"><h3>Bento Cakes</h3><div class="price">₹450+</div></div>
+            <p>Compact, cute, and perfect for gifting or intimate celebrations with personalized designs.</p>
+            <div class="tag-row"><span class="tag">Mini</span><span class="tag">Giftable</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Birthday Cakes</h3><div class="price">₹750+</div></div>
+            <p>Custom birthday cakes with smooth finishing, flavor options, and stylish toppers.</p>
+            <div class="tag-row"><span class="tag">Customizable</span><span class="tag">Popular</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Designer Theme Cakes</h3><div class="price">₹1,400</div></div>
+            <p>Premium cakes for milestone occasions, themed parties, and statement dessert tables.</p>
+            <div class="tag-row"><span class="tag">Designer</span><span class="tag">Party ready</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Photo Cakes</h3><div class="price">₹1,000+</div></div>
+            <p>Personalized edible prints with clean presentation for birthdays and special surprises.</p>
+            <div class="tag-row"><span class="tag">Personalized</span><span class="tag">Celebration</span></div>
+          </div>
+        </div>
+
+        <div class="panel" id="quick">
+          <div class="menu-card">
+            <div class="top"><h3>Cupcake Box</h3><div class="price">₹500+</div></div>
+            <p>Soft, flavorful cupcakes in assorted frosting styles — ideal for sharing and gifting.</p>
+            <div class="tag-row"><span class="tag">Gift box</span><span class="tag">Assorted</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Brownie Box</h3><div class="price">₹400+</div></div>
+            <p>Fudgy, comforting brownies with rich cocoa notes and satisfying texture.</p>
+            <div class="tag-row"><span class="tag">Quick bite</span><span class="tag">Dense & rich</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Tea Cakes</h3><div class="price">₹450+</div></div>
+            <p>Simple, fresh loaves and tea cakes that pair perfectly with evening chai.</p>
+            <div class="tag-row"><span class="tag">Daily fresh</span><span class="tag">Tea time</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="top"><h3>Cheesecake Jars</h3><div class="price">₹550+</div></div>
+            <p>Layered dessert jars with creamy textures and smooth modern presentation.</p>
+            <div class="tag-row"><span class="tag">Modern</span><span class="tag">Dessert jar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="reviews">
+      <div class="section-head reveal">
+        <div>
+          <h2>What customers say</h2>
+          <p>Trusted by local customers for taste, finish, and reliability. Here’s the feel behind that 5.0 rating.</p>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-feature reveal">
+          <div class="review-top">
+            <div class="chip">Google-style rating: 5.0 (130)</div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="review-quote" id="reviewQuote">“Beautiful design, super fresh taste, and the cake looked exactly how we imagined.”</div>
+          <div class="review-meta">
+            <div class="avatar" id="reviewAvatar">A</div>
+            <div>
+              <strong id="reviewName">Aditi</strong>
+              <div style="color:var(--muted); margin-top:4px;" id="reviewRole">Birthday order</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="control-btn" id="prevReview" aria-label="Previous review">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="control-btn" id="nextReview" aria-label="Next review">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="review-side reveal" id="miniReviews">
+          <div class="mini-review active" data-index="0">
+            <strong>Aditi</strong>
+            <p>Beautiful design, super fresh taste, and the cake looked exactly how we imagined.</p>
+          </div>
+          <div class="mini-review" data-index="1">
+            <strong>Rohan</strong>
+            <p>Very smooth ordering experience and the delivery was right on time for our celebration.</p>
+          </div>
+          <div class="mini-review" data-index="2">
+            <strong>Neha</strong>
+            <p>The rasmalai fusion cake was a standout — premium feel and lovely balance of flavor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="visit">
+      <div class="about-grid">
+        <div class="card reveal">
+          <h3>About the bakery</h3>
+          <p>
+            INDO WESTERN FLAVOURS is a neighborhood bakery and cake shop with a premium, modern feel. It’s the kind of place people come back to for fresh taste, beautiful presentation, and celebration cakes that feel special without being complicated to order.
+          </p>
+          <p>
+            Whether you need a quick sweet pick-me-up or a cake for an important occasion, the experience is designed to be warm, convenient, and polished.
+          </p>
+
+          <div class="bullet-list">
+            <div class="bullet"><div class="bullet-dot">✓</div><div>Takeaway and delivery available</div></div>
+            <div class="bullet"><div class="bullet-dot">✓</div><div>Price range suitable for everyday and celebration orders</div></div>
+            <div class="bullet"><div class="bullet-dot">✓</div><div>Highly rated local favorite in Jaypee Kosmos Noida</div></div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Visit & contact</h3>
+
+          <div class="visit-stack">
+            <div class="visit-row">
+              <small>Address</small>
+              <strong>Jaypee Greens Kosmos JAYPEE KOSMOS - gate B35, KM-19, Sector 134, Noida, Uttar Pradesh 201304</strong>
+            </div>
+            <div class="visit-row">
+              <small>Phone</small>
+              <strong>098108 88638</strong>
+            </div>
+            <div class="visit-row">
+              <small>Map code</small>
+              <strong>G93M+R2 Noida, Uttar Pradesh</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn" href="tel:09810888638">Call shop</a>
+            <a class="btn secondary" href="https://maps.google.com/?q=Jaypee+Greens+Kosmos+Gate+B35+Sector+134+Noida+201304" target="_blank" rel="noopener">Directions</a>
+          </div>
+
+          <div class="map-card" aria-hidden="true">
+            <div class="pin"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="order-band reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <div>
+            <h2>Order in 3 easy steps</h2>
+            <p>Simple, quick, and perfect for local celebrations.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h4>Call or message</h4>
+            <p>Reach out to discuss cake type, flavor, quantity, and date for your occasion.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h4>Choose your style</h4>
+            <p>Select from signature cakes, themed celebration cakes, or everyday dessert options.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h4>Pickup or delivery</h4>
+            <p>Collect from the shop or opt for delivery around the nearby Noida area.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-shell">
+      <div>
+        <strong>INDO WESTERN FLAVOURS</strong>
+        <p class="devanagari">इंडो वेस्टर्न फ्लेवर्स · Bakery & Cake Shop · Noida</p>
+      </div>
+      <div class="footer-links">
+        <a class="icon-btn" href="#menu">Menu</a>
+        <a class="icon-btn" href="#reviews">Reviews</a>
+        <a class="icon-btn" href="tel:09810888638">Call</a>
+        <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p>© <span id="year"></span> All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="floating-bar">
+    <a class="fab" href="tel:09810888638" aria-label="Call shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L7.2 9.8a16 16 0 0 0 7 7l1.7-1.6a2 2 0 0 1 1.8-.6l2.6.4A2 2 0 0 1 22 16.9Z"/></svg>
+    </a>
+    <a class="fab secondary" href="https://maps.google.com/?q=Jaypee+Greens+Kosmos+Gate+B35+Sector+134+Noida+201304" target="_blank" rel="noopener" aria-label="Get directions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(panel => panel.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const reviews = [
+      {
+        quote: '“Beautiful design, super fresh taste, and the cake looked exactly how we imagined.”',
+        name: 'Aditi',
+        role: 'Birthday order'
+      },
+      {
+        quote: '“Very smooth ordering experience and the delivery was right on time for our celebration.”',
+        name: 'Rohan',
+        role: 'Family celebration'
+      },
+      {
+        quote: '“The rasmalai fusion cake was a standout — premium feel and lovely balance of flavor.”',
+        name: 'Neha',
+        role: 'Repeat customer'
+      }
+    ];
+
+    let reviewIndex = 0;
+    const quoteEl = document.getElementById('reviewQuote');
+    const nameEl = document.getElementById('reviewName');
+    const roleEl = document.getElementById('reviewRole');
+    const avatarEl = document.getElementById('reviewAvatar');
+    const miniReviewEls = document.querySelectorAll('.mini-review');
+
+    function renderReview(index){
+      const item = reviews[index];
+      quoteEl.textContent = item.quote;
+      nameEl.textContent = item.name;
+      roleEl.textContent = item.role;
+      avatarEl.textContent = item.name.charAt(0);
+      miniReviewEls.forEach(el => el.classList.toggle('active', Number(el.dataset.index) === index));
+      reviewIndex = index;
+    }
+
+    document.getElementById('prevReview').addEventListener('click', () => {
+      renderReview((reviewIndex - 1 + reviews.length) % reviews.length);
+    });
+
+    document.getElementById('nextReview').addEventListener('click', () => {
+      renderReview((reviewIndex + 1) % reviews.length);
+    });
+
+    miniReviewEls.forEach(el => {
+      el.addEventListener('click', () => renderReview(Number(el.dataset.index)));
+    });
+
+    setInterval(() => {
+      renderReview((reviewIndex + 1) % reviews.length);
+    }, 5000);
+
+    const toast = document.getElementById('toast');
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try{
+          await navigator.clipboard.writeText(text);
+          showToast('Copied to clipboard');
+        } catch(e){
+          const area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+          showToast('Copied to clipboard');
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
